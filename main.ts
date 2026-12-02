@@ -443,7 +443,7 @@ function main() {
   const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
   const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   const t0 = Date.now(); // local timing only for dev; never affects output
-  const CAPS = [2_000_000, 2_000_000, 4_000_000, 4_000_000, 25_000_000, 25_000_000, 12_000_000, 12_000_000, 12_000_000, 12_000_000];
+  const CAPS = [2_000_000, 2_000_000, 4_000_000, 4_000_000, 35_000_000, 35_000_000, 12_000_000, 12_000_000, 12_000_000, 12_000_000];
   for (let k = 0; k < ids.length; k++) {
     const id = ids[k];
     let text;
