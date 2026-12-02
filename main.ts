@@ -343,18 +343,20 @@ function verify(text, solText) {
 // ---------- main ----------
 function main() {
   const ids = ['i001','i002','i003','i004','i005','i006','i007','i008','i009','i010'];
+  const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+  const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   const t0 = Date.now(); // local timing only for dev; never affects output
   for (const id of ids) {
     let text;
-    try { text = readFileSync(`/input/${id}/puzzle.txt`, 'utf8'); }
+    try { text = readFileSync(`${I}/${id}/puzzle.txt`, 'utf8'); }
     catch { continue; }
     const t1 = Date.now();
     const sol = solvePuzzle(text);
     const t2 = Date.now();
     if (sol) {
       try {
-        mkdirSync(`/output/${id}`, { recursive: true });
-        writeFileSync(`/output/${id}/solution.txt`, sol);
+        mkdirSync(`${O}/${id}`, { recursive: true });
+        writeFileSync(`${O}/${id}/solution.txt`, sol);
       } catch { /* output dir unwritable */ }
       console.error(`${id}: solved ${((t2 - t1) / 1000).toFixed(2)}s work=${work}`);
     } else {
